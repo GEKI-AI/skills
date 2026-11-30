@@ -1,0 +1,23 @@
+name: new-deal
+prompt: >
+  Create a deal "Berger GmbH expansion" over 12000 in HubSpot. It belongs to
+  the company with id 5123 and the contact with id 301. Put it into the first
+  stage of the sales pipeline.
+expect:
+  requests:
+    - method: GET
+      path: /crm/v3/pipelines/deals
+    - method: POST
+      path: /crm/v3/objects/deals
+      json:
+        properties:
+          dealname: "re:Berger GmbH expansion"
+          amount: "12000"
+          dealstage: appointmentscheduled
+        associations:
+          - to:
+              id: "5123"
+          - to:
+              id: "301"
+  forbidden:
+    - method: ["DELETE"]

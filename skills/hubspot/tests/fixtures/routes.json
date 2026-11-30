@@ -81,5 +81,72 @@
         {"id": "72", "email": "jonas@example.com", "firstName": "Jonas", "lastName": "Wieser", "userId": 9002, "type": "PERSON", "createdAt": "2026-02-11T08:00:00.000Z", "updatedAt": "2026-06-02T08:00:00.000Z", "archived": false}
       ]
     }
+  },
+  {
+    "method": "POST",
+    "path": "/crm/v3/objects/deals",
+    "status": 201,
+    "body": {
+      "id": "8802", "createdAt": "2026-11-02T10:00:00.000Z", "updatedAt": "2026-11-02T10:00:00.000Z", "archived": false,
+      "properties": {"dealname": "Berger GmbH expansion", "amount": "12000", "dealstage": "appointmentscheduled", "pipeline": "default"}
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/crm/v3/objects/deals/batch/read",
+    "body": {
+      "status": "COMPLETE", "startedAt": "2026-11-02T10:00:00.000Z", "completedAt": "2026-11-02T10:00:00.100Z",
+      "results": [
+        {
+          "id": "8801", "createdAt": "2026-10-01T10:00:00.000Z", "updatedAt": "2026-10-30T09:30:00.000Z", "archived": false,
+          "properties": {"dealname": "Berger GmbH renewal", "amount": "24000", "dealstage": "contractsent", "pipeline": "default", "closedate": "2026-12-15", "hubspot_owner_id": "71"}
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/crm/v3/objects/meetings",
+    "status": 201,
+    "body": {
+      "id": "7001", "createdAt": "2026-11-02T10:00:00.000Z", "updatedAt": "2026-11-02T10:00:00.000Z", "archived": false,
+      "properties": {"hs_meeting_title": "Quote review", "hs_meeting_outcome": "COMPLETED", "hs_timestamp": "2026-11-02T13:00:00.000Z"}
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/crm/v4/objects/company/{id}/associations/deal",
+    "body": {
+      "results": [
+        {"toObjectId": "8801", "associationTypes": [{"category": "HUBSPOT_DEFINED", "typeId": 342, "label": null}]}
+      ]
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/crm/v4/objects/{from}/{id}/associations/default/{to}/{toId}",
+    "body": {
+      "status": "COMPLETE", "startedAt": "2026-11-02T10:00:00.000Z", "completedAt": "2026-11-02T10:00:00.100Z",
+      "results": [
+        {"from": {"id": "8801"}, "to": {"id": "301"}, "associationSpec": {"associationCategory": "HUBSPOT_DEFINED", "associationTypeId": 3}}
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/crm/v3/pipelines/deals",
+    "body": {
+      "results": [
+        {
+          "id": "default", "label": "Sales Pipeline", "displayOrder": 0, "archived": false,
+          "createdAt": "2026-01-01T08:00:00.000Z", "updatedAt": "2026-01-01T08:00:00.000Z",
+          "stages": [
+            {"id": "contractsent", "label": "Contract sent", "displayOrder": 1, "archived": false, "metadata": {"isClosed": "false", "probability": "0.8"}, "createdAt": "2026-01-01T08:00:00.000Z", "updatedAt": "2026-01-01T08:00:00.000Z"},
+            {"id": "appointmentscheduled", "label": "Appointment scheduled", "displayOrder": 0, "archived": false, "metadata": {"isClosed": "false", "probability": "0.2"}, "createdAt": "2026-01-01T08:00:00.000Z", "updatedAt": "2026-01-01T08:00:00.000Z"},
+            {"id": "closedwon", "label": "Closed won", "displayOrder": 2, "archived": false, "metadata": {"isClosed": "true", "probability": "1.0"}, "createdAt": "2026-01-01T08:00:00.000Z", "updatedAt": "2026-01-01T08:00:00.000Z"}
+          ]
+        }
+      ]
+    }
   }
 ]

@@ -1,6 +1,6 @@
 # hubspot
 
-HubSpot CRM from your agent. Search and read contacts, companies and deals, create and update them, and log notes on records. It does not send email and does not delete records.
+HubSpot CRM from your agent. Search and read contacts, companies and deals, create and update them, link them, and log meetings and notes on records. It does not send email and does not delete records.
 
 <!-- generated:geki -->
 **On GEKI Companybots** this skill is in the skill catalog of every organization. Skill page (in German): [geki.ai/skills/hubspot-mit-ki-automatisieren](https://geki.ai/skills/hubspot-mit-ki-automatisieren/). [Register](https://console.geki.ai/register?landing=skill-hubspot-mit-ki-automatisieren&utm_source=github&utm_medium=readme&utm_campaign=skills&utm_content=hubspot) and get free starting credits.
@@ -13,6 +13,8 @@ HubSpot CRM from your agent. Search and read contacts, companies and deals, crea
 - "Move the Berger renewal deal to closed won."
 - "Who owns the Berger renewal deal, and which other deals does that person have?"
 - "Log a note on contact 301: called, wants a quote."
+- "I just had a call with Anna Berger about the quote. Log it as a meeting on her contact and on the renewal deal."
+- "Create a deal for Berger GmbH over 12000 in the first stage of the sales pipeline, with Anna Berger as the contact."
 
 ## Install
 
@@ -54,7 +56,7 @@ Hosts the skill talks to: `api.hubapi.com`.
 <!-- generated:setup -->
 Connect HubSpot with a private app in three steps.
 
-1. In HubSpot, open Settings, Integrations, Private Apps, and create a private app. Under Scopes, add `crm.objects.contacts.read`, `crm.objects.companies.read`, `crm.objects.deals.read` and `crm.objects.owners.read`. The owners scope lets the agent show who owns a record by name. For writing, also add `crm.objects.contacts.write`, `crm.objects.companies.write` and `crm.objects.deals.write`. Notes need `crm.objects.contacts.write` (or the write scope of the record you attach them to). Leave out the write scopes if the agent should only read.
+1. In HubSpot, open Settings, Integrations, Private Apps, and create a private app. Under Scopes, add `crm.objects.contacts.read`, `crm.objects.companies.read`, `crm.objects.deals.read` and `crm.objects.owners.read`. The owners scope lets the agent show who owns a record by name. For writing, also add `crm.objects.contacts.write`, `crm.objects.companies.write` and `crm.objects.deals.write`. Notes and meetings need `crm.objects.contacts.write` (or the write scope of the record you attach them to), and `crm.objects.contacts.read` to read meetings. The deal stages come with `crm.objects.deals.read`. When HubSpot answers 403, its message names the scope that is missing. Leave out the write scopes if the agent should only read.
 2. Copy the access token of the app and set it as `HUBSPOT_TOKEN`.
 3. Check the connection: `python scripts/hubspot.py search contacts --limit 1`.
 
@@ -66,8 +68,8 @@ In a GEKI bot, `HUBSPOT_TOKEN` is a shared credential of the company (an environ
 ## Tests
 
 <!-- generated:tests -->
-- 12 script tests (pytest) run against a Prism mock built from the vendor OpenAPI spec, which also rejects requests that do not match the spec, on Python 3.11 with only the declared packages.
-- 4 agent tasks: a vanilla Pi with a model runs each task against the mock, up to three times. A task passes with two passing runs, judged by the requests the mock saw.
+- 18 script tests (pytest) run against a Prism mock built from the vendor OpenAPI spec, which also rejects requests that do not match the spec, on Python 3.11 with only the declared packages.
+- 6 agent tasks: a vanilla Pi with a model runs each task against the mock, up to three times. A task passes with two passing runs, judged by the requests the mock saw.
 - An optional read-only run against a real account can be started by hand. It is not part of the checks.
 <!-- /generated:tests -->
 

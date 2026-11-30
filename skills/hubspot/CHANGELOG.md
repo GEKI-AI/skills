@@ -1,5 +1,12 @@
 # Changelog
 
+## 4
+
+- `meeting` logs a meeting on contacts, companies and deals, with title, text, start, end and outcome. `search`, `get` and `update` take `meetings`.
+- `create --to` links a new record to records that exist, so a new deal has its company and its contacts.
+- `link` links two records that exist, and `linked` lists the records linked to a record.
+- `pipelines` lists the deal pipelines with the ids of their stages.
+
 ## 3
 
 - `owners` lists the owners with id, name and email. The default properties of contacts, companies and deals include `hubspot_owner_id`.

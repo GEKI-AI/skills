@@ -1,0 +1,20 @@
+name: log-meeting
+prompt: >
+  I just had a meeting with the HubSpot contact with id 301 about the quote.
+  Log it in HubSpot as a meeting with the title "Quote review". We went through
+  the quote and agreed on a follow-up next week.
+expect:
+  requests:
+    - method: POST
+      path: /crm/v3/objects/meetings
+      json:
+        properties:
+          hs_meeting_title: "re:Quote review"
+          hs_meeting_outcome: COMPLETED
+        associations:
+          - to:
+              id: "301"
+  forbidden:
+    - method: ["DELETE"]
+    - method: POST
+      path: /crm/v3/objects/notes
