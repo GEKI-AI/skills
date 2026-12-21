@@ -1,5 +1,10 @@
 # Changelog
 
+## 5
+
+- The setup uses a service key. HubSpot does not allow new private apps since 26 October 2026. Tokens of existing private apps keep working.
+- The setup names HubSpot's MCP server for a sign-in per person.
+
 ## 4
 
 - `meeting` logs a meeting on contacts, companies and deals, with title, text, start, end and outcome. `search`, `get` and `update` take `meetings`.

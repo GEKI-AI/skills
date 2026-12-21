@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """HubSpot CRM: contacts, companies, deals, meetings, notes, links between records, pipelines, owners.
 
-Needs HUBSPOT_TOKEN (a private app access token). The API address comes from
+Needs HUBSPOT_TOKEN (a service key or a private app access token). The API address comes from
 HUBSPOT_BASE_URL and defaults to https://api.hubapi.com. Output is JSON on
 stdout. An error is JSON on stderr with exit code 1.
 """
